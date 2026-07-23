@@ -68,10 +68,20 @@ Todos los endpoints requieren el header `Authorization: Bearer <jwt>` para acced
 
 El `asistenteNotas` incluye reglas clave en su system prompt:
 
-- Responder en español con formato Markdown.
-- Invocar herramientas para preguntas de cantidad; citar números exactos.
+- **Alcance estricto:** solo notas personales del usuario. Preguntas off-topic (matemáticas, programación, noticias, etc.) se rechazan con: *"Solo puedo ayudarte con tus notas. ¿Qué te gustaría buscar o revisar?"*
+- **Tono:** español, cercano y profesional; respuestas útiles, no monosílabos.
+- **Herramientas:** invocar siempre la tool para cantidades; citar números exactos; no reutilizar cifras sin re-verificar.
+- **Formato listados:** si devuelve 2+ notas, tabla Markdown GFM con columnas `Título | Categoría | Fecha` (máx. 15 filas).
+- **Formato 1 nota:** título en negrita + categoría + resumen breve.
+- **Sin datos:** "No encontré notas con esos criterios".
+- **Errores de tool:** una disculpa breve + alternativa; no repetir el mismo mensaje de error.
 - No inventar información que no esté en las notas.
-- Si una herramienta no retorna datos, indicarlo explícitamente.
+
+El `asistenteProactivo` (bienvenida) genera 3–4 frases con insights concretos (totales, categoría dominante, highlight reciente), permite Markdown ligero y mantiene el alcance solo-notas.
+
+El `asistenteContextual` (CRUD) responde de forma natural y accionable en 1–2 frases, sin tablas, con sugerencias según la acción (`CREAR`, `EDITAR`, `BORRAR`, `FAVORITA`).
+
+El frontend Angular renderiza las tablas Markdown del asistente con estilos dedicados (panel ~520px, pills de categoría).
 
 ### Extracción y propagación del JWT
 
