@@ -13,7 +13,9 @@ public class CorsConfig implements WebMvcConfigurer {
                 .allowedOrigins(
                         "http://localhost:4200",
                         "https://nezapp.site",
-                        "http://nezapp.site")
+                        "http://nezapp.site",
+                        "https://beautiful-malasada-639568.netlify.app"
+                    )
                 .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                 .allowedHeaders("*")
                 .allowCredentials(true);
